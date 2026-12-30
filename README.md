@@ -50,6 +50,29 @@ Run any example with `cargo run --example <name>`.
 | [raw_helloworld](examples/raw_helloworld.rs) | Writes the same bytes to file descriptor 1 with `io::write` | 0 |
 | [raw_error](examples/raw_error.rs) | Returns a nonzero status without printing | 1 |
 | [panic](examples/panic.rs) | Prints the panic message to stderr | 255 |
+| [heap](examples/heap.rs) | Grows a `Vec` and prints `[1, 2, 3, 4, 5]` | 0 |
+
+## Opt into heap allocation
+
+To use `Vec`, `Box`, or `String`, register the allocator once in your binary.
+The [heap example](examples/heap.rs) uses this setup.
+
+```rust
+extern crate alloc;
+
+use x86_64_linux_nolibc::allocator::MmapAllocator;
+
+#[global_allocator]
+static HEAP: MmapAllocator = MmapAllocator;
+```
+
+`MmapAllocator` requests a private, anonymous Linux mapping for each
+allocation and releases it with `munmap`. Each allocation occupies at least
+one 4 KiB page, so many small allocations can be expensive. The crate
+leaves the global allocator unset unless you register one.
+
+Run `cargo run --example heap` to try it. To test the allocator on x86-64
+Linux, run `cargo test --lib --target x86_64-unknown-linux-gnu`.
 
 ## Start a standalone binary
 
@@ -62,7 +85,7 @@ cp build.rs rust-toolchain.toml ../hello-nolibc/
 mkdir -p ../hello-nolibc/.cargo
 cp .cargo/config.toml ../hello-nolibc/.cargo/
 cd ../hello-nolibc
-cargo add x86_64-linux-nolibc@0.2 rcrt1@2.6
+cargo add x86_64-linux-nolibc@0.3 rcrt1@2.6
 cargo run
 ```
 

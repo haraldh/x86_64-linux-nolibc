@@ -11,6 +11,7 @@
 #[cfg(test)]
 extern crate std;
 
+pub mod allocator;
 pub mod io;
 pub mod macros;
 pub mod process;
