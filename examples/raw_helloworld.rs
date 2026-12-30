@@ -4,11 +4,11 @@
 use x86_64_linux_nolibc::io::write;
 use x86_64_linux_nolibc::process::exit;
 
-mod startup;
-
-extern "C" fn run() -> ! {
-    exit(main())
-}
+rcrt1::x86_64_linux_startup!(
+    fn _start() -> ! {
+        exit(main())
+    }
+);
 
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo<'_>) -> ! {

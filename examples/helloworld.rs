@@ -6,11 +6,11 @@ use x86_64_linux_nolibc as std;
 use std::println;
 use std::process::{exit, Termination};
 
-mod startup;
-
-extern "C" fn run() -> ! {
-    exit(main().report().to_i32())
-}
+rcrt1::x86_64_linux_startup!(
+    fn _start() -> ! {
+        exit(main().report().to_i32())
+    }
+);
 
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo<'_>) -> ! {
