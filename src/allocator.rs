@@ -68,6 +68,25 @@ unsafe impl GlobalAlloc for MmapAllocator {
         }
     }
 
+    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
+        // Any alignment padding adds a whole number of pages and stays
+        // constant, so equal page counts also keep dealloc's range valid.
+        if layout.size().div_ceil(PAGE_SIZE) == new_size.div_ceil(PAGE_SIZE) {
+            return ptr;
+        }
+
+        // GlobalAlloc requires the new size to be valid for this alignment.
+        unsafe {
+            let new_layout = Layout::from_size_align_unchecked(new_size, layout.align());
+            let new_ptr = self.alloc(new_layout);
+            if !new_ptr.is_null() {
+                ptr::copy_nonoverlapping(ptr, new_ptr, layout.size().min(new_size));
+                self.dealloc(ptr, layout);
+            }
+            new_ptr
+        }
+    }
+
     unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
         // MAP_ANONYMOUS already zeroes the entire user-visible region.
         unsafe { self.alloc(layout) }
@@ -113,6 +132,26 @@ mod tests {
                 let bytes = core::slice::from_raw_parts(p, layout.size());
                 assert!(bytes.iter().all(|&b| b == 0x5a));
                 MmapAllocator.dealloc(p, layout);
+            }
+        }
+    }
+
+    #[test]
+    fn reuses_mapping_within_the_same_page_count() {
+        for align in [8, 2 * PAGE_SIZE] {
+            let small = Layout::from_size_align(1, align).unwrap();
+            let full = Layout::from_size_align(PAGE_SIZE, align).unwrap();
+            unsafe {
+                let p = MmapAllocator.alloc(small);
+                assert!(!p.is_null());
+                p.write(42);
+                let grown = MmapAllocator.realloc(p, small, full.size());
+                assert_eq!(grown, p);
+                grown.add(full.size() - 1).write(1);
+                let shrunk = MmapAllocator.realloc(grown, full, small.size());
+                assert_eq!(shrunk, grown);
+                assert_eq!(shrunk.read(), 42);
+                MmapAllocator.dealloc(shrunk, small);
             }
         }
     }
