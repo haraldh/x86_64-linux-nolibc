@@ -16,3 +16,6 @@ exclude = [ ".gitignore", ".github/*" ]
 
 [dev-dependencies]
 rcrt1 = "2.7.2"
+
+[profile.release.package.rcrt1]
+opt-level = "z"
