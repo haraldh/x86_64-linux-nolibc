@@ -42,7 +42,7 @@ checksum = "04c565b551bafbef4157586fa379538366e4385d42082f255bfd96e4fe8519da"
 
 [[package]]
 name = "x86_64-linux-nolibc"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "rcrt1",
 ]
