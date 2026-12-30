@@ -3,39 +3,14 @@
 version = 4
 
 [[package]]
-name = "goblin"
-version = "0.10.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17582616a7718cca54cec18e534a76c7c4aec11a8b9a85695712f262fd15a4c8"
-dependencies = [
- "plain",
- "scroll",
-]
-
-[[package]]
-name = "plain"
-version = "0.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
-
-[[package]]
 name = "rcrt1"
-version = "2.7.1"
+version = "2.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "def81e27f58863325ec8373e860f4d85952cc1c1705b58af1c823c990fb1ecc3"
-dependencies = [
- "goblin",
-]
-
-[[package]]
-name = "scroll"
-version = "0.13.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1257cd4248b4132760d6524d6dda4e053bc648c9070b960929bf50cfb1e7add"
+checksum = "f08c9a86813fd618c95cd87227786d16cee671066396a927204b448da099b82c"
 
 [[package]]
 name = "x86_64-linux-nolibc"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "rcrt1",
 ]

@@ -1,6 +1,6 @@
 [package]
 name = "x86_64-linux-nolibc"
-version = "0.3.2"
+version = "0.3.3"
 edition = "2021"
 authors = ["Harald Hoyer <harald@profian.com>"]
 rust-version = "1.88"
@@ -15,4 +15,4 @@ exclude = [ ".gitignore", ".github/*" ]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dev-dependencies]
-rcrt1 = "2.7.1"
+rcrt1 = "2.7.2"

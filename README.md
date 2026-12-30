@@ -85,7 +85,7 @@ cp build.rs rust-toolchain.toml ../hello-nolibc/
 mkdir -p ../hello-nolibc/.cargo
 cp .cargo/config.toml ../hello-nolibc/.cargo/
 cd ../hello-nolibc
-cargo add x86_64-linux-nolibc@0.3 rcrt1@2.7.1
+cargo add x86_64-linux-nolibc@0.3 rcrt1@2.7.2
 cargo run
 ```
 
